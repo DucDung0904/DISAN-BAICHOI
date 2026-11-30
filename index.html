@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DI SAN — Trải Nghiệm Tương Tác Văn Hóa và Lịch Sử</title>
+  <meta name="description"
+    content="DI SAN — Không gian trải nghiệm tương tác: Khám phá Sông Hương – Dòng chảy di sản giữa lòng Cố đô Huế và Quá trình đất nước tiến lên Đổi mới dưới sự lãnh đạo của Đảng.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&amp;family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top-of-page">
+
+  <!-- TOP BAR AND FULL-WIDTH STICKY HEADER -->
+  <div class="top-heritage-bar">
+    <span class="top-heritage-bar__badge">DI SAN — KHÔNG GIAN TRẢI NGHIỆM VĂN HÓA VÀ LỊCH SỬ TƯƠNG TÁC</span>
+    <span>Khám phá dòng chảy Sông Hương và Hành trình Đổi mới đất nước</span>
+  </div>
+
+  <header id="site-header" class="site-header">
+    <div class="site-header__inner">
+      <a href="#top-of-page" class="brand-logo" aria-label="DI SAN Trang chủ">
+        <span class="brand-logo__title">DI SAN</span>
+        <span class="brand-logo__subtitle">Văn Hóa Cố Đô và Hành Trình Đổi Mới</span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="horizontal-menu">
+          <li><a href="#top-of-page" class="horizontal-menu__link">Trang chủ</a></li>
+          <li><a href="#trai-nghiem-stage" class="horizontal-menu__link active">Trải Nghiệm</a></li>
+          <li><a href="#hanh-trinh-morph" class="horizontal-menu__link">Dấu Ấn Đổi Mới</a></li>
+          <li><a href="#longform-section" class="horizontal-menu__link">Longform</a></li>
+          <li><a href="#tu-lieu-hinh-anh" class="horizontal-menu__link">Khoảnh Khắc</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="sound-toggle-btn" class="sound-toggle-btn" title="Bật hoặc tắt hiệu ứng âm thanh">
+          Âm thanh: Bật
+        </button>
+        <button type="button" id="hamburger-open-btn" class="hamburger-btn" aria-label="Mở trình đơn">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT MENU DRAWER -->
+  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay" role="dialog" aria-modal="true"
+    aria-label="Điều hướng trang web">
+    <div class="mobile-drawer">
+      <div>
+        <button type="button" id="hamburger-close-btn" class="mobile-drawer__close">Đóng</button>
+        <ul class="mobile-drawer__nav">
+          <li><a href="#top-of-page" class="mobile-drawer__link">Trang chủ</a></li>
+          <li><a href="#trai-nghiem-stage" class="mobile-drawer__link">Trải Nghiệm</a></li>
+          <li><a href="#hanh-trinh-morph" class="mobile-drawer__link">Dấu Ấn Đổi Mới</a></li>
+          <li><a href="#longform-section" class="mobile-drawer__link">Longform</a></li>
+          <li><a href="#tu-lieu-hinh-anh" class="mobile-drawer__link">Khoảnh Khắc</a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer__footer">
+        DI SAN — Không gian trải nghiệm tương tác văn hóa và lịch sử
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- BAND 1: FULL-WIDTH IMPERIAL EXPERIENCE STAGE ZONE -->
+    <section id="trai-nghiem-stage" class="experience-band" aria-label="Không gian trải nghiệm tương tác">
+      <div class="ambient-morph-orb ambient-morph-orb--gold" aria-hidden="true"></div>
+      <div class="ambient-morph-orb ambient-morph-orb--crimson" aria-hidden="true"></div>
+
+      <!-- EXPERIENCE CONTROL TOOLBAR -->
+      <div class="experience-toolbar">
+        <div class="toolbar-card">
+          <div class="toolbar-group">
+            <span class="toolbar-label">1. Chọn Chủ Đề Khám Phá</span>
+            <div class="pill-tabs">
+              <button type="button" class="pill-tab active" data-topic-btn="hue">
+                <span>Khám Phá Sông Hương</span>
+                <span class="pill-tab__count">5 câu</span>
+              </button>
+              <button type="button" class="pill-tab" data-topic-btn="doimoi">
+                <span>Hành Trình Đổi Mới</span>
+                <span class="pill-tab__count">10 câu</span>
+              </button>
+              <button type="button" class="pill-tab" data-topic-btn="all">
+                <span>Thử Thách Tổng Hợp</span>
+                <span class="pill-tab__count">15 câu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">2. Chọn Chế Độ Trải Nghiệm</span>
+            <div class="pill-tabs">
+              <button type="button" class="pill-tab active" data-mode-btn="stage3d">
+                Sân Khấu 3D Bắt Bài
+              </button>
+              <button type="button" class="pill-tab" data-mode-btn="quiz">
+                Trắc Nghiệm Tương Tác
+              </button>
+              <button type="button" class="pill-tab" data-mode-btn="flipcards">
+                Thẻ Bài 3D Lật Mở
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN INTERACTIVE STAGE PANELS -->
+      <div class="stage-section">
+
+        <!-- MODE 1: SAN KHAU 3D BAT BAI GIANH CO -->
+        <div id="panel-stage3d" class="qna-mode-panel active">
+          <div class="game-board-wrapper">
+            <div class="game-board">
+
+              <!-- Start Screen -->
+              <div id="screen-start" class="screen active">
+                <div id="stage-start-badge" class="screen-badge">Di Sản Xứ Huế</div>
+                <div id="stage-start-title" class="title-text">HƯƠNG GIANG BẮT BÀI</div>
+                <div id="stage-start-desc" class="screen-desc">
+                  Lắng nghe câu hỏi về dòng sông di sản xứ Huế.<br>
+                  Nhanh tay gõ mõ chọn đúng thẻ bài đáp án để giành cờ nheo vàng.
+                </div>
+                <div class="screen-meta-pills">
+                  <span id="stage-start-count" class="screen-meta-pill">5 Lượt Thẻ Bài</span>
+                  <span class="screen-meta-pill">4 Chòi Đua Tài</span>
+                  <span class="screen-meta-pill">Âm Thanh Gõ Mõ và Kẻng</span>
+                  <span class="screen-meta-pill">Giải Thích Chi Tiết Từng Câu</span>
+                </div>
+                <button type="button" id="btn-start-game" class="btn-3d">VÀO CHÒI CHƠI NGAY</button>
+              </div>
+
+              <!-- Main Stage -->
+              <div id="main-stage" class="main-stage">
+                <div class="stage-top-hud">
+                  <div class="hud-badge">
+                    <span id="stage-hud-round">Lượt 1 / 5</span>
+                    <span>|</span>
+                    <span id="stage-hud-score">Cờ của bạn: 0</span>
+                  </div>
+                  <div class="hud-actions">
+                    <button type="button" id="btn-speak-question" class="hud-btn">
+                      Nghe Hô Câu Hỏi
+                    </button>
+                    <button type="button" id="btn-reset-stage" class="hud-btn">
+                      Đổi Ván / Về Đầu
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 4 Pavilions and Flags -->
+                <div id="huts-container" class="huts-container"></div>
+
+                <!-- Center Question Scroll and Timer -->
+                <div class="stage-question-scroll">
+                  <div class="stage-question-scroll__header">
+                    <span id="stage-q-topic">Sông Hương - Câu 1</span>
+                    <span id="stage-q-tag">Nguồn Cội</span>
+                  </div>
+                  <div id="stage-q-text" class="stage-question-scroll__text">
+                    Câu 1. Sông Hương bắt nguồn từ đâu?
+                  </div>
+                  <div id="progress-bg" class="progress-bar-bg">
+                    <div id="progress-fill" class="progress-bar-fill"></div>
+                  </div>
+                </div>
+
+                <!-- Floating Toast -->
+                <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+                <!-- 4 Interactive 3D Answer Cards -->
+                <div id="player-hand" class="player-hand"></div>
+
+                <!-- Detailed Explanation Drawer -->
+                <div id="stage-exp-modal" class="stage-explanation-modal">
+                  <div class="stage-explanation-modal__top">
+                    <div id="stage-exp-status" class="stage-explanation-modal__status">CHÍNH XÁC</div>
+                    <button type="button" id="stage-exp-next-btn" class="stage-explanation-modal__next">
+                      Lượt Tiếp Theo
+                    </button>
+                  </div>
+                  <div id="stage-exp-body" class="stage-explanation-modal__body"></div>
+                </div>
+              </div>
+
+              <!-- End / Result Screen -->
+              <div id="screen-win" class="screen">
+                <div class="screen-badge">KẾT QUẢ VÁN BÀI</div>
+                <div id="end-title" class="title-text title-text--win">TỚI BÀI RỒI</div>
+                <div id="end-desc" class="screen-desc">
+                  Chúc mừng Chòi của bạn đã giành chiến thắng.
+                </div>
+                <div class="screen-win__actions">
+                  <button type="button" id="btn-replay-game" class="btn-3d">CHƠI LẠI VÁN MỚI</button>
+                  <button type="button" id="btn-switch-to-quiz" class="btn-3d btn-3d--secondary">
+                    XEM CHẾ ĐỘ TRẮC NGHIỆM
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: TRAC NGHIEM TUONG TAC HIEN DAI -->
+        <div id="panel-quiz" class="qna-mode-panel">
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <div class="quiz-header__brand">
+                <span class="quiz-logo-pill">DI SAN</span>
+                <h2 id="quiz-topic-title" class="quiz-header__title">KHÁM PHÁ SÔNG HƯƠNG – DÒNG SÔNG DI SẢN XỨ HUẾ</h2>
+              </div>
+              <div class="quiz-stats">
+                <span id="quiz-stat-score" class="quiz-stat-pill">Điểm: 0/5</span>
+                <span id="quiz-stat-streak" class="quiz-stat-pill">Chuỗi đúng: 0</span>
+              </div>
+            </div>
+
+            <div id="quiz-stepper" class="quiz-stepper"></div>
+
+            <div class="quiz-body">
+              <div id="quiz-q-meta" class="quiz-question-meta">Sông Hương - Câu 1</div>
+              <h3 id="quiz-q-title" class="quiz-question-title">Câu 1. Sông Hương bắt nguồn từ đâu?</h3>
+
+              <div id="quiz-options-list" class="quiz-options-list"></div>
+
+              <div id="quiz-feedback-box" class="quiz-feedback-box">
+                <div id="quiz-feedback-title" class="quiz-feedback-box__title"></div>
+                <div id="quiz-feedback-text"></div>
+              </div>
+
+              <div class="quiz-footer">
+                <button type="button" id="quiz-prev-btn" class="quiz-nav-btn">
+                  Câu trước
+                </button>
+                <span class="quiz-footer__tip">
+                  Mẹo: Bấm phím 1-4 hoặc A-D trên bàn phím để chọn nhanh
+                </span>
+                <button type="button" id="quiz-next-btn" class="quiz-nav-btn primary">
+                  Câu tiếp theo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 3: THE BAI 3D LAT MO -->
+        <div id="panel-flipcards" class="qna-mode-panel">
+          <div class="explorer-container">
+            <div class="explorer-intro">
+              <strong class="explorer-intro__label">Chế độ Thẻ Bài 3D Lật Mở:</strong> Nhấp vào từng thẻ bài bên dưới
+              để lật 180 độ trong không gian 3D, khám phá đáp án và lời giải thích chi tiết.
+            </div>
+            <div id="flip-cards-grid" class="flip-cards-grid"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BAND 2: HERITAGE MOSAIC AND DISPLAY TYPOGRAPHY BANNER -->
+    <section id="heritage-banner" class="heritage-collage-section morph-reveal"
+      aria-label="Biểu trưng Trải nghiệm Di sản và Đổi mới">
+      <div class="mosaic-backdrop"></div>
+
+      <div class="collage-container">
+        <div class="collage-left-art">
+          <div class="collage-photo-frame">
+            <img src="assets/images/image1.png" alt="Hoàng hôn trên sông Hương xứ Huế">
+            <div class="collage-photo-caption">Hương Giang – Dòng Chảy Di Sản Cố Đô</div>
+          </div>
+        </div>
+
+        <div class="collage-center-title">
+          <span class="collage-eyebrow">DI SAN INTERACTIVE</span>
+          <div class="collage-giant-word">DI SẢN &amp; ĐỔI MỚI</div>
+          <span class="collage-script-overlay">Trải Nghiệm Tương Tác</span>
+          <p class="collage-subtitle">
+            Hòa quyện nghệ thuật thẻ bài truyền thống cùng hành trình khám phá vẻ đẹp văn hóa và dấu ấn lịch sử Việt Nam
+          </p>
+        </div>
+
+        <div class="collage-fanned-cards">
+          <button type="button" class="fanned-card" data-jump-topic="hue">
+            <span class="fanned-card__title">HƯƠNG GIANG</span>
+            <span class="fanned-card__monogram">I</span>
+            <span class="fanned-card__sub">Bằng Lãng - Trường Sơn</span>
+          </button>
+          <button type="button" class="fanned-card" data-jump-topic="hue">
+            <span class="fanned-card__title">TRƯỜNG TIỀN</span>
+            <span class="fanned-card__monogram">II</span>
+            <span class="fanned-card__sub">Ca Huế Thuyền Rồng</span>
+          </button>
+          <button type="button" class="fanned-card" data-jump-topic="doimoi">
+            <span class="fanned-card__title">ĐẠI HỘI VI</span>
+            <span class="fanned-card__monogram">1986</span>
+            <span class="fanned-card__sub">Bước Ngoặt Đổi Mới</span>
+          </button>
+          <button type="button" class="fanned-card" data-jump-topic="doimoi">
+            <span class="fanned-card__title">DÂN LÀ GỐC</span>
+            <span class="fanned-card__monogram">2045</span>
+            <span class="fanned-card__sub">Kỷ Nguyên Vươn Mình</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: SCROLL-DRIVEN MORPH SHOWCASE -->
+    <section id="hanh-trinh-morph" class="morph-showcase-section"
+      aria-label="Hành trình đất nước tiến lên Đổi mới qua hình ảnh">
+      <div class="morph-showcase__header morph-reveal">
+        <div>
+          <span class="morph-showcase__eyebrow">CHUYÊN ĐỀ HÌNH ẢNH TƯƠNG TÁC</span>
+          <h2 class="morph-showcase__title">Hành Trình Đất Nước Tiến Lên Đổi Mới Dưới Sự Lãnh Đạo Của Đảng</h2>
+        </div>
+        <p class="morph-showcase__lead">
+          Lướt xuống để theo dõi sự chuyển mình lịch sử từ bối cảnh trước năm 1986, bước ngoặt tư duy tại Đại hội VI
+          cho đến những thành tựu công nghiệp hóa, hiện đại hóa và hội nhập quốc tế sâu rộng hôm nay.
+        </p>
+      </div>
+
+      <div class="morph-split">
+        <!-- Sticky Morphing Visual Frame -->
+        <div class="morph-sticky-col">
+          <div id="morph-stage-frame" class="morph-stage-frame">
+            <div class="morph-slide active">
+              <img src="assets/images/vnp_giai_phong_thudo.jpg"
+                alt="Khí thế hào hùng độc lập dân tộc, nền tảng xây dựng đất nước">
+              <div class="morph-slide__scrim"></div>
+              <div class="morph-slide__caption">
+                <span class="morph-slide__era">Chặng 01 — Nền Tảng Độc Lập và Bối Cảnh Trước 1986</span>
+                <div class="morph-slide__headline">Từ khát vọng độc lập, thống nhất đến yêu cầu bức thiết đổi mới mô hình kinh tế</div>
+              </div>
+            </div>
+
+            <div class="morph-slide">
+              <img src="assets/images/vnp_doimoi_hd.webp"
+                alt="Cân thóc trong hợp tác xã thời kỳ khởi đầu công cuộc Đổi mới nông nghiệp">
+              <div class="morph-slide__scrim"></div>
+              <div class="morph-slide__caption">
+                <span class="morph-slide__era">Chặng 02 — Bước Ngoặt Đại Hội VI (12/1986)</span>
+                <div class="morph-slide__headline">Xóa bỏ cơ chế bao cấp, cởi trói sức sản xuất và đổi mới tư duy phát triển</div>
+              </div>
+            </div>
+
+            <div class="morph-slide">
+              <img src="assets/images/vnp_congnghiep_hd.webp"
+                alt="Không khí lao động sản xuất công nghiệp hiện đại hướng tới xuất khẩu">
+              <div class="morph-slide__scrim"></div>
+              <div class="morph-slide__caption">
+                <span class="morph-slide__era">Chặng 03 — Công Nghiệp Hóa và Bứt Phá Kinh Tế</span>
+                <div class="morph-slide__headline">Vươn lên nhóm nước thu nhập trung bình, trở thành mắt xích quan trọng của kinh tế toàn cầu</div>
+              </div>
+            </div>
+
+            <div class="morph-slide">
+              <img src="assets/images/vnp_hatang_apec.webp"
+                alt="Kiểm tra công trình hạ tầng trọng điểm phục vụ hội nhập quốc tế APEC">
+              <div class="morph-slide__scrim"></div>
+              <div class="morph-slide__caption">
+                <span class="morph-slide__era">Chặng 04 — Hội Nhập Sâu Rộng và Kỷ Nguyên Vươn Mình</span>
+                <div class="morph-slide__headline">Nâng tầm vị thế quốc tế, chuyển đổi số và hiện thực hóa khát vọng phát triển phồn vinh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="morph-progress-bar">
+            <button type="button" class="morph-progress-step active" data-morph-step="0">
+              <strong>01. Trước 1986</strong>
+              <span>Thực tiễn đòi hỏi đột phá</span>
+            </button>
+            <button type="button" class="morph-progress-step" data-morph-step="1">
+              <strong>02. Đại hội VI</strong>
+              <span>Đổi mới toàn diện tư duy</span>
+            </button>
+            <button type="button" class="morph-progress-step" data-morph-step="2">
+              <strong>03. Tăng trưởng</strong>
+              <span>Công nghiệp và hội nhập</span>
+            </button>
+            <button type="button" class="morph-progress-step" data-morph-step="3">
+              <strong>04. Vươn mình</strong>
+              <span>Khát vọng 2045</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrolling Narrative Chapters -->
+        <div class="morph-chapters-col">
+          <article class="morph-chapter active" data-morph-index="0">
+            <div class="morph-chapter__num">01</div>
+            <span class="morph-chapter__period">Giai Đoạn Trước Năm 1986</span>
+            <h3 class="morph-chapter__title">Bối Cảnh Lịch Sử Và Giới Hạn Của Cơ Chế Bao Cấp</h3>
+            <p class="morph-chapter__text">
+              Sau nhiều năm xây dựng đất nước trong điều kiện khó khăn sau chiến tranh, mô hình kinh tế kế hoạch hóa tập
+              trung, quan liêu, bao cấp (thực hiện qua giá, chế độ tem phiếu và cấp phát vốn ngân sách) dần bộc lộ nhiều
+              hạn chế sâu sắc. Hạch toán kinh tế chỉ còn mang tính hình thức, sản xuất đình trệ, đời sống nhân dân gặp
+              nhiều thử thách, đòi hỏi cấp thiết phải có những quyết sách mang tính đột phá.
+            </p>
+            <div class="morph-chapter__stat">
+              <strong>Dấu mốc mở đường:</strong> Hội nghị Trung ương 8 khóa V (tháng 6/1985) quyết định dứt khoát xóa
+              bỏ cơ chế tập trung quan liêu bao cấp, chuyển sang hạch toán kinh doanh xã hội chủ nghĩa.
+            </div>
+            <div class="morph-chapter__mobile-img">
+              <img src="assets/images/vnp_giai_phong_thudo.jpg" alt="Bối cảnh lịch sử trước Đổi mới">
+            </div>
+          </article>
+
+          <article class="morph-chapter" data-morph-index="1">
+            <div class="morph-chapter__num">02</div>
+            <span class="morph-chapter__period">Bước Ngoặt Tháng 12 Năm 1986</span>
+            <h3 class="morph-chapter__title">Đại Hội VI Của Đảng — Khởi Xướng Đường Lối Đổi Mới Toàn Diện</h3>
+            <p class="morph-chapter__text">
+              Với bản lĩnh chính trị vững vàng và tinh thần "nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự
+              thật", Đại hội VI Đảng Cộng sản Việt Nam đã hoạch định đường lối Đổi mới toàn diện, sâu sắc và triệt để.
+              Đảng khẳng định kinh tế thị trường là thành tựu phát triển chung của văn minh nhân loại, chủ trương phát
+              triển nền kinh tế hàng hóa nhiều thành phần có sự quản lý của Nhà nước theo định hướng xã hội chủ nghĩa.
+            </p>
+            <div class="morph-chapter__stat">
+              <strong>Chuyển biến kỳ diệu:</strong> Từ một quốc gia thiếu lương thực triền miên phải nhập khẩu, Việt
+              Nam nhanh chóng vươn lên bảo đảm an ninh lương thực và trở thành cường quốc xuất khẩu nông sản hàng đầu
+              thế giới.
+            </div>
+            <div class="morph-chapter__mobile-img">
+              <img src="assets/images/vnp_doimoi_hd.webp" alt="Khởi đầu Đổi mới trong nông nghiệp">
+            </div>
+          </article>
+
+          <article class="morph-chapter" data-morph-index="2">
+            <div class="morph-chapter__num">03</div>
+            <span class="morph-chapter__period">Gần 40 Năm Kiến Tạo và Phát Triển</span>
+            <h3 class="morph-chapter__title">Thành Tựu Vĩ Đại Về Kinh Tế, Công Nghiệp Hóa Và An Sinh Xã Hội</h3>
+            <p class="morph-chapter__text">
+              Giải phóng mạnh mẽ sức sản xuất đã khơi dậy tiềm năng của mọi thành phần kinh tế: kinh tế nhà nước giữ vai
+              trò chủ đạo, kinh tế tư nhân và đầu tư nước ngoài trở thành động lực quan trọng. Năm 2008, Việt Nam chính
+              thức thoát khỏi nhóm nước thu nhập thấp để bước vào nhóm nước đang phát triển có thu nhập trung bình; tỷ lệ
+              hộ nghèo giảm sâu, được cộng đồng quốc tế ghi nhận là hình mẫu về giảm nghèo bền vững.
+            </p>
+            <div class="morph-chapter__stat">
+              <strong>Cơ đồ và tiềm lực mới:</strong> Quy mô GDP không ngừng mở rộng, công nghiệp chế biến - xuất khẩu
+              bứt phá mạnh mẽ, kết hợp hài hòa giữa tăng trưởng kinh tế với tiến bộ và công bằng xã hội.
+            </div>
+            <div class="morph-chapter__mobile-img">
+              <img src="assets/images/vnp_congnghiep_hd.webp" alt="Công nghiệp hóa và xuất khẩu hiện đại">
+            </div>
+          </article>
+
+          <article class="morph-chapter" data-morph-index="3">
+            <div class="morph-chapter__num">04</div>
+            <span class="morph-chapter__period">Tầm Nhìn Hội Nhập và Tương Lai 2045</span>
+            <h3 class="morph-chapter__title">Vị Thế Quốc Tế Vững Chắc, Lấy Nhân Dân Làm Trung Tâm</h3>
+            <p class="morph-chapter__text">
+              Thực hiện nhất quán đường lối đối ngoại độc lập, tự chủ, đa phương hóa và đa dạng hóa, Việt Nam trở thành
+              đối tác tin cậy, thành viên tích cực, có trách nhiệm của cộng đồng quốc tế. Bài học xuyên suốt được Đảng
+              nhấn mạnh là kiên định mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội và luôn quán triệt sâu sắc
+              quan điểm "dân là gốc" — nhân dân vừa là chủ thể, vừa là động lực và mục tiêu của công cuộc Đổi mới.
+            </p>
+            <div class="morph-chapter__stat">
+              <strong>Kỷ nguyên vươn mình:</strong> Đổi mới mô hình tăng trưởng dựa trên khoa học - công nghệ, đổi mới
+              sáng tạo và chuyển đổi số, hướng tới mục tiêu năm 2045 trở thành nước phát triển có thu nhập cao.
+            </div>
+            <div class="morph-chapter__mobile-img">
+              <img src="assets/images/vnp_hatang_apec.webp" alt="Hạ tầng hiện đại và hội nhập quốc tế">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: LONGFORM EDITORIAL STORIES -->
+    <section id="longform-section" class="longform-band" aria-label="Chuyên mục Longform">
+      <div class="section-heading morph-reveal">
+        <span class="section-heading__eyebrow">Chuyên Mục Longform</span>
+        <h2 class="section-heading__title">Câu Chuyện Di Sản Và Dấu Ấn Lịch Sử</h2>
+      </div>
+
+      <div class="editorial-grid">
+        <article id="article-song-huong" class="editorial-card morph-reveal">
+          <div class="editorial-card__media">
+            <img src="assets/images/image2.png" alt="Chùa Thiên Mụ bên dòng sông Hương - Cố đô Huế">
+            <span class="editorial-card__tag">Di Sản Cố Đô</span>
+          </div>
+          <div class="editorial-card__content">
+            <div>
+              <h3 class="editorial-card__title">
+                SÔNG HƯƠNG – DÒNG CHẢY DI SẢN GIỮA LÒNG CỐ ĐÔ HUẾ
+              </h3>
+              <div class="editorial-card__sapo">
+                Không chỉ là một dòng sông thơ mộng, sông Hương còn là chứng nhân lịch sử, là nguồn cảm hứng nghệ thuật
+                và là biểu tượng văn hóa gắn bó sâu sắc với con người xứ Huế. Qua bao thăng trầm, dòng Hương Giang vẫn
+                lặng lẽ chảy, mang theo vẻ đẹp và bản sắc của vùng đất Cố đô.
+              </div>
+              <div class="editorial-card__body">
+                <p><strong>Khám phá sông Hương qua những câu hỏi tương tác:</strong></p>
+                <p>
+                  Sông Hương từ lâu đã trở thành một phần không thể thiếu trong đời sống của người dân Huế. Dòng sông
+                  bắt nguồn từ dãy Trường Sơn (hai nhánh Tả Trạch và Hữu Trạch hợp lưu tại ngã ba Bằng Lãng), chảy qua
+                  những vùng núi, làng mạc và đô thị trước khi hòa mình vào cảnh quan thơ mộng của thành phố Huế.
+                </p>
+                <p>
+                  Không chỉ mang giá trị về cảnh quan thiên nhiên, sông Hương còn gắn liền với quần thể di tích Cố đô
+                  Huế, cầu Trường Tiền lịch sử, chùa Thiên Mụ cổ kính, nghệ thuật ca Huế trên thuyền rồng về đêm và
+                  nhiều giá trị văn hóa truyền thống đặc sắc. Tuy nhiên, trước những tác động của đô thị hóa và ô nhiễm
+                  môi trường, việc bảo tồn hệ sinh thái, cảnh quan và phát huy giá trị của dòng sông đang trở thành vấn
+                  đề cần được quan tâm.
+                </p>
+                <div class="editorial-card__gallery">
+                  <figure>
+                    <img src="assets/images/image1.png" alt="Hoàng hôn trên sông Hương">
+                    <figcaption>Hoàng hôn thơ mộng trên dòng Hương Giang</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="assets/images/image2.png" alt="Tháp Phước Duyên chùa Thiên Mụ bên sông Hương">
+                    <figcaption>Chùa Thiên Mụ cổ kính soi bóng bên sông Hương</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="editorial-card__cta" data-jump-topic="hue">
+              Trải Nghiệm Thử Thách Sông Hương
+            </button>
+          </div>
+        </article>
+
+        <article id="article-doi-moi" class="editorial-card morph-reveal">
+          <div class="editorial-card__media">
+            <img src="assets/images/vnp_trung_uong.jpg"
+              alt="Hội nghị Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam">
+            <span class="editorial-card__tag">Hành Trình Đổi Mới</span>
+          </div>
+          <div class="editorial-card__content">
+            <div>
+              <h3 class="editorial-card__title">
+                QUÁ TRÌNH ĐẤT NƯỚC TIẾN LÊN ĐỔI MỚI DƯỚI SỰ LÃNH ĐẠO CỦA ĐẢNG
+              </h3>
+              <div class="editorial-card__sapo">
+                Sau nhiều năm xây dựng đất nước trong điều kiện khó khăn, mô hình kinh tế kế hoạch hóa tập trung bộc lộ
+                những hạn chế, đòi hỏi phải có những quyết sách mang tính đột phá để đưa đất nước thoát khỏi trì trệ.
+              </div>
+              <div class="editorial-card__body">
+                <p>
+                  Quá trình tiến lên công cuộc Đổi mới ở Việt Nam là dấu mốc có ý nghĩa lịch sử, gắn liền với vai trò
+                  lãnh đạo của Đảng Cộng sản Việt Nam trong việc nhìn thẳng vào thực tiễn, đánh giá đúng tình hình và
+                  mạnh dạn đổi mới tư duy phát triển.
+                </p>
+                <ul class="milestone-list">
+                  <li>
+                    <span class="milestone-list__year">Trước 1986</span>
+                    <span>Nền kinh tế vận hành theo cơ chế kế hoạch hóa tập trung, quan liêu, bao cấp qua giá, tem phiếu
+                      và cấp phát vốn ngân sách.</span>
+                  </li>
+                  <li>
+                    <span class="milestone-list__year">6 / 1985</span>
+                    <span>Hội nghị Trung ương 8 khóa V quyết định dứt khoát xóa bỏ cơ chế tập trung quan liêu bao cấp,
+                      chuyển sang hạch toán kinh doanh XHCN.</span>
+                  </li>
+                  <li>
+                    <span class="milestone-list__year">12 / 1986</span>
+                    <span>Đại hội VI của Đảng hoạch định đường lối Đổi mới toàn diện, phát triển kinh tế nhiều thành
+                      phần vận hành theo cơ chế thị trường định hướng XHCN.</span>
+                  </li>
+                  <li>
+                    <span class="milestone-list__year">Năm 2008</span>
+                    <span>Việt Nam chính thức ra khỏi nhóm nước nghèo, kém phát triển, trở thành quốc gia đang phát
+                      triển có thu nhập trung bình.</span>
+                  </li>
+                  <li>
+                    <span class="milestone-list__year">Bài học lớn</span>
+                    <span>Kiên định mục tiêu độc lập dân tộc gắn liền với CNXH; quán triệt sâu sắc quan điểm <strong>"dân
+                        là gốc"</strong> — nhân dân là trung tâm và chủ thể của công cuộc đổi mới.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <button type="button" class="editorial-card__cta" data-jump-topic="doimoi">
+              Trải Nghiệm Thử Thách Đổi Mới
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAND 5: FULL-WIDTH VISUAL CHRONICLE GALLERY -->
+    <section id="tu-lieu-hinh-anh" class="visual-chronicle-band" aria-label="Khoảnh khắc lịch sử và di sản">
+      <div class="section-heading morph-reveal">
+        <span class="section-heading__eyebrow">Dòng Chảy Hình Ảnh</span>
+        <h2 class="section-heading__title">Khoảnh Khắc Đổi Mới Và Sắc Màu Di Sản</h2>
+      </div>
+
+      <div class="chronicle-grid">
+        <article class="chronicle-tile morph-reveal">
+          <img src="assets/images/vnp_doimoi_hd.webp" alt="Sản xuất nông nghiệp thời kỳ đầu Đổi mới">
+          <div class="chronicle-tile__overlay">
+            <span class="chronicle-tile__tag">Khởi Nguồn Đổi Mới</span>
+            <h3 class="chronicle-tile__title">Giải Phóng Sức Sản Xuất</h3>
+            <p class="chronicle-tile__desc">Chuyển mình mạnh mẽ từ nông nghiệp hợp tác xã sang sản xuất hàng hóa giàu năng suất.</p>
+          </div>
+        </article>
+
+        <article class="chronicle-tile morph-reveal">
+          <img src="assets/images/vnp_trung_uong.jpg" alt="Hội nghị Ban Chấp hành Trung ương Đảng">
+          <div class="chronicle-tile__overlay">
+            <span class="chronicle-tile__tag">Vai Trò Lãnh Đạo</span>
+            <h3 class="chronicle-tile__title">Quyết Sách Chiến Lược</h3>
+            <p class="chronicle-tile__desc">Bản lĩnh đổi mới tư duy, giữ vững ổn định chính trị và định hướng phát triển đất nước.</p>
+          </div>
+        </article>
+
+        <article class="chronicle-tile morph-reveal">
+          <img src="assets/images/vnp_congnghiep_hd.webp" alt="Sản xuất công nghiệp xuất khẩu hiện đại">
+          <div class="chronicle-tile__overlay">
+            <span class="chronicle-tile__tag">Công Nghiệp Hóa</span>
+            <h3 class="chronicle-tile__title">Động Lực Tăng Trưởng Mới</h3>
+            <p class="chronicle-tile__desc">Nâng cao năng lực cạnh tranh, hội nhập sâu vào chuỗi giá trị và thương mại toàn cầu.</p>
+          </div>
+        </article>
+
+        <article class="chronicle-tile morph-reveal">
+          <img src="assets/images/vnp_hatang_apec.webp" alt="Hạ tầng hiện đại và đối ngoại hội nhập">
+          <div class="chronicle-tile__overlay">
+            <span class="chronicle-tile__tag">Kỷ Nguyên Vươn Mình</span>
+            <h3 class="chronicle-tile__title">Hạ Tầng Và Hội Nhập Quốc Tế</h3>
+            <p class="chronicle-tile__desc">Kiến tạo công trình tầm cỡ, mở rộng hợp tác quốc tế và nâng tầm vị thế Việt Nam.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="site-footer" class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__info">
+        <h3>DI SAN</h3>
+        <p>
+          Không gian trải nghiệm tương tác văn hóa và lịch sử — Hành trình khám phá dòng chảy Sông Hương xứ Huế và dấu
+          ấn công cuộc Đổi mới đất nước.
+        </p>
+      </div>
+
+      <div class="site-footer__buttons">
+        <a href="#top-of-page" class="footer-action-btn">Quay lại trang chủ</a>
+        <a href="#top-of-page" class="footer-action-btn">Quay lại đầu trang</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
