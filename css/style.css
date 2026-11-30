@@ -2351,8 +2351,80 @@ button {
 }
 
 /* =========================================
-   RESPONSIVE BREAKPOINTS
+   MOBILE BOTTOM NAVIGATION & SWIPE HINTS
    ========================================= */
+.mobile-swipe-hint {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-lacquer-mid);
+  letter-spacing: 0.04em;
+}
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1200;
+  background: rgba(34, 8, 7, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1.5px solid rgba(245, 207, 88, 0.45);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.mobile-bottom-nav__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--color-text-light-muted);
+  position: relative;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mobile-bottom-nav__item.active {
+  color: var(--color-gold-bright);
+  background: rgba(158, 28, 28, 0.55);
+}
+
+.mobile-bottom-nav__item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--color-gold-bright);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================= */
+@media (hover: none) {
+  .card:hover:not(.disabled),
+  .chronicle-tile:hover,
+  .collage-photo-frame:hover {
+    transform: none !important;
+  }
+  .card:active:not(.disabled) {
+    transform: scale(0.97) !important;
+    border-color: var(--color-gold-bright);
+  }
+}
+
 @media screen and (max-width: 1100px) {
   .horizontal-menu {
     display: none;
@@ -2406,59 +2478,638 @@ button {
 }
 
 @media screen and (max-width: 750px) {
-  .top-heritage-bar {
-    flex-direction: column;
-    text-align: center;
-    gap: 4px;
-    padding: 8px 16px;
+  :root {
+    --gutter: 14px;
   }
+
+  /* Show Native-Like Bottom Mobile Nav */
+  .mobile-bottom-nav {
+    display: grid;
+  }
+
+  /* Compact Single-Line Top Bar */
+  .top-heritage-bar {
+    justify-content: center;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 0.7rem;
+  }
+  .top-heritage-bar__desc {
+    display: none;
+  }
+
+  /* Sleek Compact Mobile Header */
   .site-header__inner {
-    height: 70px;
+    height: 60px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .brand-logo {
+    padding-left: 10px;
+    border-left-width: 2.5px;
   }
   .brand-logo__title {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
+    letter-spacing: 0.14em;
+  }
+  .brand-logo__subtitle {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .sound-toggle-btn {
+    padding: 7px 11px;
+    font-size: 0.74rem;
+    min-height: 36px;
+  }
+  .hamburger-btn {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+    min-height: 36px;
+  }
+  .mobile-drawer {
+    width: min(86vw, 310px);
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Band 1: Compact Mobile Experience Zone */
+  .experience-band {
+    padding: 14px 12px 32px;
+  }
+  .experience-toolbar {
+    margin-bottom: 14px;
   }
   .toolbar-card {
     flex-direction: column;
     align-items: stretch;
-    padding: 16px;
-  }
-  .huts-container {
-    width: 100%;
-    gap: 6px;
-  }
-  .hut {
-    width: 82px;
-    height: 116px;
-  }
-  .hut-name {
-    font-size: 0.72rem;
-    padding: 2px 6px;
-  }
-  .flag {
-    width: 14px;
-    height: 20px;
-  }
-  .stage-question-scroll {
-    width: 96%;
     padding: 12px 14px;
+    gap: 12px;
+    border-radius: 14px;
   }
-  .player-hand {
-    width: 98%;
-    grid-template-columns: 1fr 1fr;
+  .toolbar-group {
+    gap: 6px;
+    min-width: 0;
+  }
+  .toolbar-label {
+    font-size: 0.68rem;
+  }
+
+  /* Horizontal Thumb-Swipeable Pill Carousel */
+  .pill-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+  .pill-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .pill-tab {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    min-height: 38px;
+  }
+
+  /* Mode 1: Mobile-Adaptive Fluid 3D Stage */
+  .game-board-wrapper {
+    padding: 6px;
+    border-radius: 18px;
   }
   .game-board {
-    height: 860px;
+    height: auto;
+    min-height: 540px;
+    border-radius: 14px;
+    perspective: none;
   }
-  .morph-progress-bar {
-    grid-template-columns: repeat(2, 1fr);
+  .screen {
+    position: relative;
+    min-height: 520px;
+    padding: 28px 16px 34px;
   }
-  .chronicle-grid {
+  .screen-badge {
+    font-size: 0.76rem;
+    padding: 5px 14px;
+    margin-bottom: 12px;
+  }
+  .title-text {
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  .title-text--win {
+    font-size: clamp(1.9rem, 8.5vw, 2.6rem);
+  }
+  .screen-desc {
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+  .screen-meta-pills {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .screen-meta-pill {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+  .btn-3d {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px 22px;
+    font-size: 1.05rem;
+  }
+
+  /* Main Stage Active Flow on Mobile (No Clipping) */
+  .main-stage {
+    position: relative;
+    min-height: 540px;
+    padding: 12px 10px 22px;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+  .stage-top-hud {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hud-badge {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+  }
+  .hud-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .hud-btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  /* 4-Column Even Mobile Huts */
+  .huts-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 6px;
+    margin: 2px 0;
+    transform: none;
+  }
+  .hut {
+    width: 100%;
+    height: 92px;
+    border-radius: 10px;
+    padding-bottom: 6px;
+  }
+  .hut-name {
+    font-size: 0.66rem;
+    padding: 2px 4px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92%;
+  }
+  .flags {
+    min-height: 18px;
+    gap: 2px;
+  }
+  .flag {
+    width: 12px;
+    height: 18px;
+  }
+
+  /* Question Scroll on Mobile */
+  .stage-question-scroll {
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  .stage-question-scroll__header {
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+  }
+  .stage-question-scroll__text {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    margin-top: 8px;
+  }
+
+  .toast {
+    top: 14px;
+    width: 92%;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+  }
+
+  /* Tactile 1-Column Horizontal Answer Cards on Mobile */
+  .player-hand {
+    width: 100%;
     grid-template-columns: 1fr;
+    gap: 9px;
+    transform: none;
+    padding-bottom: 4px;
   }
-  .quiz-footer {
+  .card {
+    min-height: 66px;
+    padding: 10px 14px;
+    border-width: 2px;
+    border-radius: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .card::before {
+    inset: 3px;
+    border-width: 1.5px;
+    border-radius: 9px;
+  }
+  .card::after {
+    display: none;
+  }
+  .card__top {
+    flex-shrink: 0;
+  }
+  .card__tag,
+  .card__footer {
+    display: none;
+  }
+  .card__letter {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+  .card__content {
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.38;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Explanation Box Docked Cleanly Below Cards */
+  .stage-explanation-modal {
+    position: relative;
+    inset: auto;
+    margin-top: 6px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  .stage-explanation-modal__top {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
+  }
+  .stage-explanation-modal__status {
+    font-size: 0.98rem;
+  }
+  .stage-explanation-modal__body {
+    font-size: 0.9rem;
+  }
+  .stage-explanation-modal__next {
+    width: 100%;
     text-align: center;
+    padding: 11px 18px;
+  }
+
+  /* Mode 2: Mobile Quiz Optimization */
+  .quiz-card {
+    border-radius: 16px;
+  }
+  .quiz-header {
+    padding: 16px 18px;
+    gap: 10px;
+  }
+  .quiz-header__brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .quiz-header__title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .quiz-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .quiz-stat-pill {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+  }
+  .quiz-stepper {
+    padding: 14px 16px 0;
+    gap: 5px;
+  }
+  .quiz-step-dot {
+    min-width: 14px;
+    height: 7px;
+  }
+  .quiz-body {
+    padding: 18px 16px 22px;
+  }
+  .quiz-question-title {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+  }
+  .quiz-option-btn {
+    padding: 14px;
+    gap: 12px;
+    font-size: 0.94rem;
+    min-height: 54px;
+  }
+  .quiz-option-btn__key {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+  .quiz-feedback-box {
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+  .quiz-footer__tip {
+    display: none;
+  }
+  .quiz-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+  .quiz-nav-btn {
+    padding: 11px 14px;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  /* Mode 3: Mobile 3D Flip Cards */
+  .explorer-intro {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+  .flip-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .flip-card {
+    height: 315px;
+  }
+  .flip-card__face {
+    padding: 18px;
+  }
+  .flip-card__q {
+    font-size: 1.05rem;
+  }
+
+  /* Band 2: Mobile Heritage Banner (Zero Horizontal Overflow) */
+  .heritage-collage-section {
+    min-height: auto;
+  }
+  .collage-container {
+    padding: 36px 16px 42px;
+    gap: 24px;
+  }
+  .collage-photo-frame {
+    transform: none;
+  }
+  .collage-photo-frame img {
+    height: 210px;
+  }
+  .collage-giant-word {
+    font-size: clamp(2.15rem, 10vw, 3.1rem);
+  }
+  .collage-script-overlay {
+    font-size: clamp(1.35rem, 6.2vw, 1.9rem);
+    margin-top: -6px;
+  }
+  .collage-subtitle {
+    font-size: 0.92rem;
+    padding: 10px 16px;
+    border-radius: 16px;
+  }
+  .collage-fanned-cards {
+    height: 205px;
+    overflow: visible;
+  }
+  .fanned-card {
+    width: 96px;
+    height: 174px;
+    padding: 10px 8px;
+    border-width: 2px;
+  }
+  .fanned-card:nth-child(1) { transform: rotate(-20deg) translateX(-34px); }
+  .fanned-card:nth-child(2) { transform: rotate(-7deg) translateX(-11px); }
+  .fanned-card:nth-child(3) { transform: rotate(7deg) translateX(11px); }
+  .fanned-card:nth-child(4) { transform: rotate(20deg) translateX(34px); }
+  .fanned-card__title {
+    font-size: 0.68rem;
+    padding-bottom: 4px;
+  }
+  .fanned-card__monogram {
+    font-size: 1.35rem;
+  }
+  .fanned-card__sub {
+    font-size: 0.62rem;
+  }
+
+  /* Band 3: Mobile Scroll-Morph Showcase (No Duplicate Image) */
+  .morph-showcase-section {
+    padding: 46px 14px 56px;
+  }
+  .morph-showcase__header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    gap: 12px;
+  }
+  .morph-showcase__title {
+    font-size: 1.65rem;
+  }
+  .morph-showcase__lead {
+    font-size: 0.92rem;
+  }
+  .morph-stage-frame {
+    display: none;
+  }
+  .morph-sticky-col {
+    position: sticky;
+    top: 60px;
+    z-index: 30;
+    background: rgba(27, 7, 6, 0.92);
+    backdrop-filter: blur(10px);
+    margin: 0 -14px 18px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(245, 207, 88, 0.25);
+  }
+  .morph-progress-bar {
+    margin-top: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  .morph-progress-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .morph-progress-step {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+  }
+  .morph-progress-step span {
+    display: none;
+  }
+  .morph-chapters-col {
+    gap: 18px;
+  }
+  .morph-chapter {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .morph-chapter__num {
+    font-size: 2rem;
+  }
+  .morph-chapter__title {
+    font-size: 1.28rem;
+  }
+  .morph-chapter__text {
+    font-size: 0.93rem;
+  }
+  .morph-chapter__mobile-img {
+    display: block;
+    margin-top: 16px;
+    border-radius: 36px 12px 36px 12px;
+    transition: border-radius 0.7s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+  }
+  .morph-chapter.active .morph-chapter__mobile-img {
+    border-radius: 14px 36px 14px 36px;
+    transform: scale(1.01);
+  }
+  .morph-chapter__mobile-img img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  /* Band 4: Mobile Longform Editorial Cards */
+  .longform-band {
+    padding: 48px 14px 48px;
+  }
+  .section-heading {
+    margin-bottom: 28px;
+  }
+  .section-heading__title {
+    font-size: 1.65rem;
+  }
+  .editorial-card__media {
+    height: 210px;
+  }
+  .editorial-card__content {
+    padding: 20px 18px;
+  }
+  .editorial-card__title {
+    font-size: 1.28rem;
+  }
+  .editorial-card__sapo {
+    font-size: 0.93rem;
+    padding: 12px 14px;
+  }
+  .editorial-card__body {
+    font-size: 0.93rem;
+  }
+  .editorial-card__gallery {
+    gap: 10px;
+  }
+  .editorial-card__gallery img {
+    height: 118px;
+  }
+  .editorial-card__gallery figcaption {
+    font-size: 0.72rem;
+    padding: 6px;
+  }
+  .milestone-list li {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  .editorial-card__cta {
+    width: 100%;
+    padding: 13px 18px;
+  }
+
+  /* Band 5: Mobile Swipeable Chronicle Story Strip */
+  .visual-chronicle-band {
+    padding: 46px 14px 54px;
+  }
+  .mobile-swipe-hint {
+    display: block;
+  }
+  .chronicle-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 6px;
+  }
+  .chronicle-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .chronicle-tile {
+    flex: 0 0 82vw;
+    max-width: 330px;
+    height: 310px;
+    scroll-snap-align: center;
+  }
+
+  /* Footer with Safe-Area Clearance for Mobile Bottom Nav */
+  .site-footer {
+    padding: 32px 16px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .site-footer__buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .footer-action-btn {
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .brand-logo__subtitle {
+    display: none;
+  }
+  .sound-toggle-btn {
+    padding: 6px 9px;
+    font-size: 0.7rem;
+  }
+  .hut {
+    height: 84px;
   }
 }

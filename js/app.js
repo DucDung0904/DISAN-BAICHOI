@@ -1046,6 +1046,42 @@ function initScrollMorphEngine() {
 }
 
 // =========================================
+// 8.5 ĐỒNG BỘ THANH ĐIỀU HƯỚNG DƯỚI TRÊN ĐIỆN THOẠI (MOBILE BOTTOM NAV)
+// =========================================
+function initMobileBottomNavSync() {
+  const navItems = document.querySelectorAll('.mobile-bottom-nav__item');
+  if (!navItems.length) return;
+
+  const sections = ['trai-nghiem-stage', 'hanh-trinh-morph', 'longform-section', 'tu-lieu-hinh-anh']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  function setActive(sectionId) {
+    navItems.forEach(item => {
+      item.classList.toggle('active', item.getAttribute('data-mobile-nav') === sectionId);
+    });
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      setActive(item.getAttribute('data-mobile-nav'));
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+
+    sections.forEach(sec => observer.observe(sec));
+  }
+}
+
+// =========================================
 // 9. KHỞI TẠO SỰ KIỆN & PHÍM TẮT (ZERO INLINE HANDLERS)
 // =========================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -1053,6 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuizMode();
   renderFlipCardsMode();
   initScrollMorphEngine();
+  initMobileBottomNavSync();
 
   // Bind Topic & Mode Toolbar Tabs
   document.querySelectorAll('[data-topic-btn]').forEach(btn => {
