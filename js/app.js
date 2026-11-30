@@ -13,7 +13,7 @@ const QNA_TOPICS = {
     title: 'KHÁM PHÁ SÔNG HƯƠNG – DÒNG SÔNG DI SẢN XỨ HUẾ',
     stageTitle: 'HƯƠNG GIANG BẮT BÀI',
     stageSubtitle: 'Lắng nghe câu hỏi về dòng sông di sản xứ Huế.<br>Nhanh tay gõ mõ chọn đúng thẻ bài đáp án để giành cờ nheo vàng.',
-    roundDurationMs: 30000,
+    roundDurationMs: 45000,
     questions: [
       {
         id: 'hue-1',
@@ -94,7 +94,7 @@ const QNA_TOPICS = {
     title: 'QUÁ TRÌNH ĐẤT NƯỚC TIẾN LÊN ĐỔI MỚI DƯỚI SỰ LÃNH ĐẠO CỦA ĐẢNG',
     stageTitle: 'DẤU ẤN ĐỔI MỚI',
     stageSubtitle: 'Thử thách hiểu biết về quá trình đất nước tiến lên Đổi mới dưới sự lãnh đạo của Đảng.<br>Chọn đúng lá bài lịch sử để giành trọn cờ vàng chiến thắng.',
-    roundDurationMs: 35000,
+    roundDurationMs: 50000,
     questions: [
       {
         id: 'dm-1',
@@ -246,7 +246,7 @@ QNA_TOPICS.all = {
   title: 'HÀNH TRÌNH DI SẢN SÔNG HƯƠNG & CÔNG CUỘC ĐỔI MỚI ĐẤT NƯỚC',
   stageTitle: 'BẮT BÀI DI SẢN & ĐỔI MỚI',
   stageSubtitle: 'Trọn bộ 15 câu hỏi kết hợp giữa Di sản Sông Hương xứ Huế và Hành trình Đổi mới đất nước.<br>Chọn đúng thẻ bài để chinh phục thử thách.',
-  roundDurationMs: 32000,
+  roundDurationMs: 48000,
   questions: [
     ...QNA_TOPICS.hue.questions,
     ...QNA_TOPICS.doimoi.questions
@@ -260,6 +260,9 @@ class TraditionalAudioEngine {
   constructor() {
     this.ctx = null;
     this.enabled = true;
+    this.voiceAudio = null;
+    this.folkTimer = null;
+    this.isChanting = false;
   }
 
   init() {
@@ -272,7 +275,88 @@ class TraditionalAudioEngine {
     }
   }
 
-  playMo() {
+  // Nhạc đệm dân gian ngũ cung (Đàn tranh + nhịp phách gõ mõ nhẹ)
+  playDanTranhNote(freq, volume = 0.08, duration = 0.75) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const harmonic = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    harmonic.type = 'sine';
+    harmonic.frequency.setValueAtTime(freq * 2, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+    osc.connect(gain);
+    harmonic.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.start(now);
+    harmonic.start(now);
+    osc.stop(now + duration + 0.05);
+    harmonic.stop(now + duration + 0.05);
+  }
+
+  startFolkAccompaniment() {
+    this.stopFolkAccompaniment();
+    if (!this.enabled) return;
+
+    // Âm giai ngũ cung Việt Nam (Hò - Xự - Xang - Xê - Cống - Líu)
+    const pentatonic = [293.66, 349.23, 392.0, 440.0, 523.25, 587.33];
+    const pattern = [0, 2, 3, 5, 3, 2, 1, 2, 4, 3, 2, 0];
+    let step = 0;
+
+    // Nhịp dạo đầu (gõ mõ + 3 tiếng đàn tranh)
+    this.playMo(0.32);
+    setTimeout(() => this.playDanTranhNote(pentatonic[0], 0.09, 0.9), 120);
+    setTimeout(() => this.playDanTranhNote(pentatonic[2], 0.08, 0.9), 300);
+    setTimeout(() => this.playDanTranhNote(pentatonic[3], 0.08, 1.0), 480);
+
+    this.folkTimer = setInterval(() => {
+      if (!this.enabled || !this.isChanting) {
+        this.stopFolkAccompaniment();
+        return;
+      }
+      const noteIdx = pattern[step % pattern.length];
+      this.playDanTranhNote(pentatonic[noteIdx], 0.055, 0.85);
+      if (step % 4 === 0) {
+        this.playMo(0.14);
+      }
+      step++;
+    }, 680);
+  }
+
+  stopFolkAccompaniment() {
+    if (this.folkTimer) {
+      clearInterval(this.folkTimer);
+      this.folkTimer = null;
+    }
+  }
+
+  stopChanting() {
+    this.isChanting = false;
+    this.stopFolkAccompaniment();
+    if (this.voiceAudio) {
+      this.voiceAudio.pause();
+      this.voiceAudio.currentTime = 0;
+      this.voiceAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    const speakBtn = document.getElementById('btn-speak-question');
+    if (speakBtn) speakBtn.textContent = 'Nghe Hô Câu Hỏi';
+  }
+
+  playMo(volume = 0.65) {
     if (!this.enabled) return;
     this.init();
     if (!this.ctx) return;
@@ -285,7 +369,7 @@ class TraditionalAudioEngine {
     osc.frequency.setValueAtTime(760, now);
     osc.frequency.exponentialRampToValueAtTime(390, now + 0.085);
 
-    gain.gain.setValueAtTime(0.65, now);
+    gain.gain.setValueAtTime(volume, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
 
     osc.connect(gain);
@@ -438,7 +522,7 @@ function switchQnAMode(modeId) {
 function resetStage3DToStartScreen() {
   clearTimeout(appState.stage.windowTimeout);
   appState.stage.isWindowOpen = false;
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  audioEngine.stopChanting();
 
   const topic = getActiveTopic();
   document.getElementById('stage-start-badge').textContent = topic.badge;
@@ -551,7 +635,7 @@ function openStageHitWindow(durationMs) {
 function stopStageTimer() {
   clearTimeout(appState.stage.windowTimeout);
   appState.stage.isWindowOpen = false;
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  audioEngine.stopChanting();
 
   const progFill = document.getElementById('progress-fill');
   const computedWidth = window.getComputedStyle(progFill).width;
@@ -706,23 +790,74 @@ function finishStageGame() {
 }
 
 function speakCurrentStageQuestion() {
-  audioEngine.playMo();
+  // Nếu đang hô thì bấm lần nữa để dừng
+  if (audioEngine.isChanting) {
+    audioEngine.stopChanting();
+    showToast('Đã dừng giọng hô câu hỏi.', 1600);
+    return;
+  }
+
   const topic = getActiveTopic();
   const qData = topic.questions[appState.stage.currentRound];
   if (!qData) return;
 
-  if (!('speechSynthesis' in window)) {
-    showToast('Trình duyệt không hỗ trợ đọc giọng nói tự động.', 2000);
-    return;
+  if (!audioEngine.enabled) {
+    audioEngine.enabled = true;
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    if (soundBtn) soundBtn.textContent = 'Âm thanh: Bật';
   }
 
-  window.speechSynthesis.cancel();
-  const textToRead = `${qData.question}. Đáp án A: ${qData.options.A}. Đáp án B: ${qData.options.B}. Đáp án C: ${qData.options.C}. Đáp án D: ${qData.options.D}.`;
-  const utter = new SpeechSynthesisUtterance(textToRead);
-  utter.lang = 'vi-VN';
-  utter.rate = 1.02;
-  window.speechSynthesis.speak(utter);
-  showToast('Đang đọc câu hỏi và các thẻ bài...', 2200);
+  audioEngine.init();
+  audioEngine.stopChanting();
+  audioEngine.isChanting = true;
+
+  const speakBtn = document.getElementById('btn-speak-question');
+  if (speakBtn) speakBtn.textContent = 'Dừng Nghe Hô';
+
+  // Phát bản thu giọng Việt dân gian kèm nhạc đệm ngũ cung
+  const audioSrc = `assets/audio/${qData.id}.mp3`;
+  const audio = new Audio(audioSrc);
+  audio.volume = 1.0;
+  audio.playbackRate = 0.94;
+  audioEngine.voiceAudio = audio;
+
+  audio.onplay = () => {
+    audioEngine.startFolkAccompaniment();
+    showToast('Đang hô câu hỏi bằng giọng Việt dân gian...', 2400);
+  };
+
+  audio.onended = () => {
+    audioEngine.stopChanting();
+  };
+
+  audio.onerror = () => {
+    // Dự phòng nghiêm ngặt: chỉ dùng giọng tiếng Việt thực sự nếu trình duyệt có, không bao giờ dùng giọng tiếng Anh
+    audioEngine.stopFolkAccompaniment();
+    if ('speechSynthesis' in window) {
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
+      if (viVoice) {
+        const textToRead = `Hò ơ... Lắng nghe câu hỏi: ${qData.question}. Thẻ A: ${qData.options.A}. Thẻ B: ${qData.options.B}. Thẻ C: ${qData.options.C}. Thẻ D: ${qData.options.D}.`;
+        const utter = new SpeechSynthesisUtterance(textToRead);
+        utter.voice = viVoice;
+        utter.lang = 'vi-VN';
+        utter.rate = 0.92;
+        utter.pitch = 0.98;
+        utter.onstart = () => audioEngine.startFolkAccompaniment();
+        utter.onend = () => audioEngine.stopChanting();
+        window.speechSynthesis.speak(utter);
+        showToast('Đang hô câu hỏi bằng giọng Việt dân gian...', 2400);
+        return;
+      }
+    }
+    audioEngine.stopChanting();
+    showToast('Không thể tải âm thanh giọng Việt lúc này. Vui lòng thử lại.', 2400);
+  };
+
+  audio.play().catch(() => {
+    audioEngine.stopChanting();
+    showToast('Vui lòng chạm lại nút Nghe Hô Câu Hỏi để phát âm thanh.', 2400);
+  });
 }
 
 function showToast(msg, duration = 2600) {
@@ -1123,7 +1258,11 @@ document.addEventListener('DOMContentLoaded', () => {
     soundBtn.addEventListener('click', () => {
       audioEngine.enabled = !audioEngine.enabled;
       soundBtn.textContent = audioEngine.enabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
-      if (audioEngine.enabled) audioEngine.playMo();
+      if (audioEngine.enabled) {
+        audioEngine.playMo();
+      } else {
+        audioEngine.stopChanting();
+      }
     });
   }
 
